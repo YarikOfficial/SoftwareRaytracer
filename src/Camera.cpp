@@ -54,9 +54,13 @@ void Camera::initSDL()
 
     windowSDL = SDL_CreateWindow(
         "Ray Tracer",
-        1280, 720,
-        SDL_WINDOW_RESIZABLE
+        width, height,
+        0
     );
+
+    SDL_SetWindowMinimumSize(windowSDL, width, height);
+    SDL_SetWindowMaximumSize(windowSDL, width, height);
+    SDL_SetWindowSize(windowSDL, width, height);
 
     rendererSDL = SDL_CreateRenderer(windowSDL, nullptr);
 

@@ -15,3 +15,14 @@
    cmake --build build
    ```
 
+4. Запуск (Linux):
+   
+   ```bash
+   ./build/raytracer
+   ```
+
+4. Запуск (Windows):
+   
+   ```bash
+   ./build/raytracer.exe
+   ```

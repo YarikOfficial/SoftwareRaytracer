@@ -1,9 +1,0 @@
-{
-  "revision": 0,
-  "rules": [
-    {
-      "primary-output": "CMakeFiles/raytracer.dir/src/Camera.cpp.o"
-    }
-  ],
-  "version": 1
-}

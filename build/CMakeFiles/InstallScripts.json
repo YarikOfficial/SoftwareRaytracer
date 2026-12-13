@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/cmake_install.cmake",
+		"/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

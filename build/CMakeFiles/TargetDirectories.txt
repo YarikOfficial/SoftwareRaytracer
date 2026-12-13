@@ -1,0 +1,15 @@
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/raytracer.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/edit_cache.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/rebuild_cache.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/list_install_components.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/install.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/install/local.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/install/strip.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/CMakeFiles/@cmake_cxx_std@synth_0.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/TracyClient.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/edit_cache.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/rebuild_cache.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/list_install_components.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/install.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/install/local.dir
+/home/yarik/Projects/NSU/OOP/SeminarTasks/15/build/_deps/tracy-build/CMakeFiles/install/strip.dir

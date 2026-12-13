@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/raytracer.dir/link.d CMakeFiles/raytracer.dir/src/Main.cpp.o CMakeFiles/raytracer.dir/src/Engine.cpp.o CMakeFiles/raytracer.dir/src/Camera.cpp.o CMakeFiles/raytracer.dir/src/Entity.cpp.o -o raytracer  /usr/lib/libSDL3.so.0.4.20

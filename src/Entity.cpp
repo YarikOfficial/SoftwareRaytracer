@@ -27,6 +27,7 @@ bool Model::rayCollides(const Ray& r, HitRecord& hit) const
     if (found) {
         auto it = materials.find(materialNames[bestIndex]);
         hit.mat = (it != materials.end()) ? it->second : mat;
+        // hit.mat = mat;
     }
     return found;
 }

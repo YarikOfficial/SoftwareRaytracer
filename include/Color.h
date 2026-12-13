@@ -41,11 +41,18 @@ struct Colors
     static constexpr Color Green = Color{0,   255, 0,   255};
     static constexpr Color Blue  = Color{0,   0,   255, 255};
 
-    static constexpr Color Sky   = Color{16,  44,  84,  255};
-
     static constexpr Color Yellow  = Color{255, 255, 0,   255};
     static constexpr Color Purple  = Color{128, 0,   128, 255};
     static constexpr Color Cyan    = Color{0,   255, 255, 255};
     static constexpr Color Orange  = Color{255, 165, 0,   255};
     static constexpr Color Magenta = Color{255, 0,   255, 255};
+
+    static constexpr Color Sky          = Color{135, 206, 235, 255};
+    static constexpr Color SkyEvening   = Color{16,  44,  84,  255};
+    static constexpr Color SkyTropical  = Color{64, 196, 255, 255};
+
+    static constexpr Color Grass = Color{76, 175, 80, 255};
+
+    // static constexpr Color Sun = Color{255, 204, 0, 255};
+    static constexpr Color Sun = Color{255, 223, 0, 255};
 };

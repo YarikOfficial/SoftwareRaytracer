@@ -24,6 +24,12 @@ struct Materials
         0.0f
     };
 
+    static constexpr Material Grass{
+        0.15f, Colors::Grass, Colors::Gray,
+        0.8f, 0.0f, 0.0f, 0.0f,
+        0.0f
+    };
+
     static constexpr Material Glass{
         0.15f, Colors::Blue, Colors::White,
         30.0f, 0.0f, 0.95f, 1.5f,

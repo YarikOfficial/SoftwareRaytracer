@@ -7,20 +7,19 @@
 #include <numbers>
 
 // Орбита
-static const float r = 40.0f;
-static const float h = 10.0f;
-static float phi = 0.0f;
+// static const float r = 40.0f;
+// static const float h = 10.0f;
+// static float phi = 0.0f;
+// static Vec3 from = {0, h, -r};
+// static Vec3 to = {0, 0, 0};
 
 // Персонаж
-static Vec3 pos = {0, 0, -50};
+static Vec3 pos = {0, -1.5, 20};
 // Перед право верх
 static Vec3 F = {0, 0, 1}, R = {1, 0, 0};
 static Vec3 PF = {0, 0, 1}, PR = {1, 0, 0};
 float speed = 35.0f, rotSpeed = 150.0f;
-float yaw = 0.0f, pitch = 0.0f;
-
-static Vec3 from = {0, h, -r};
-static Vec3 to = {0, 0, 0};
+float yaw = 3.1415f, pitch = 0.0f;
 
 // Клавиши
 bool left = false, right = false, forward = false, backward = false;
@@ -98,50 +97,39 @@ void events(Engine& engine, const SDL_Event& event)
     // }
 }
 
-int main()
+void addMiky(Engine& engine, Vec3 pos)
 {
-    Engine engine(update, events);
+    auto s1 = std::make_shared<Sphere>(pos, 6);
+    auto s2 = std::make_shared<Sphere>(pos + Vec3{3,3,0}, 3);
+    auto s3 = std::make_shared<Sphere>(pos + Vec3{-3,3,0}, 3);
 
-    auto l1 = std::make_unique<PointLight>(Vec3{0,30,0}, Colors::White, 1000);
-    auto l2 = std::make_unique<PointLight>(Vec3{-30,10,-10}, Colors::Blue, 1000);
-    engine.addLight(std::move(l1));
-    engine.addLight(std::move(l2));
-
-    // Игрок
-    p = std::make_shared<Sphere>(Vec3{0,0,0}, 3);
-    engine.addEntity(p);
-
-    // auto rat = std::make_shared<Model>(Vec3{0, 0, 0}, 5, "models/rat_bl/Rat-bl.obj");
-    // engine.addEntity(rat);
-
-    // auto hh = std::make_shared<Model>(Vec3{0, 0, 0}, 3, "models/hedgehog-bl/Hadgehog-bl.obj");
-    // engine.addEntity(hh);
-
-    // Фигуры
-    auto s1 = std::make_unique<Sphere>(Vec3{0,-3,0}, 6);
-    auto s2 = std::make_unique<Sphere>(Vec3{3,0,0}, 3);
-    auto s3 = std::make_unique<Sphere>(Vec3{-3,0,0}, 3);
-    s1->mat = Materials::Mirror;
-    s2->mat = Materials::Glass;
-    s3->mat = Materials::Mirror;
-
-    engine.addEntity(std::move(s1));
-    engine.addEntity(std::move(s2));
-    engine.addEntity(std::move(s3));
+    // s1->mat = Materials::Glass;
+    // s2->mat = Materials::Glass;
+    // s3->mat = Materials::Glass;
+    s1->mat.kd = Colors::Red;
+    s2->mat.kd = Colors::Red;
+    s3->mat.kd = Colors::Red;
     
-    // Комната
-    auto floor1 = std::make_unique<Triangle>(Vec3{ 20, -10,  20}, Vec3{ 20, -10, -20}, Vec3{-20, -10, -20});
-    auto floor2 = std::make_unique<Triangle>(Vec3{-20, -10, -20}, Vec3{-20, -10,  20}, Vec3{ 20, -10,  20});
-    auto top1   = std::make_unique<Triangle>(Vec3{ 20,  10,  20}, Vec3{-20,  10, -20}, Vec3{ 20,  10, -20});
-    auto top2   = std::make_unique<Triangle>(Vec3{-20,  10, -20}, Vec3{ 20,  10,  20}, Vec3{-20,  10,  20});
-    auto front1 = std::make_unique<Triangle>(Vec3{ 20, -10,  20}, Vec3{-20,  10,  20}, Vec3{ 20,  10,  20});
-    auto front2 = std::make_unique<Triangle>(Vec3{-20, -10,  20}, Vec3{-20,  10,  20}, Vec3{ 20, -10,  20});
-    auto back1  = std::make_unique<Triangle>(Vec3{ 20, -10, -20}, Vec3{ 20,  10, -20}, Vec3{-20,  10, -20});
-    auto back2  = std::make_unique<Triangle>(Vec3{-20, -10, -20}, Vec3{ 20, -10, -20}, Vec3{-20,  10, -20});
-    auto right1 = std::make_unique<Triangle>(Vec3{ 20, -10,  20}, Vec3{ 20,  10,  20}, Vec3{ 20,  10, -20});
-    auto right2 = std::make_unique<Triangle>(Vec3{ 20, -10, -20}, Vec3{ 20, -10,  20}, Vec3{ 20,  10, -20});
-    auto left1  = std::make_unique<Triangle>(Vec3{-20, -10,  20}, Vec3{-20,  10, -20}, Vec3{-20,  10,  20});
-    auto left2  = std::make_unique<Triangle>(Vec3{-20, -10, -20}, Vec3{-20,  10, -20}, Vec3{-20, -10,  20});
+    engine.addEntity(s1);
+    engine.addEntity(s2);
+    engine.addEntity(s3);
+}
+
+void addRoom(Engine& engine)
+{
+    auto floor1 = std::make_shared<Triangle>(Vec3{ 20, -10,  20}, Vec3{ 20, -10, -20}, Vec3{-20, -10, -20});
+    auto floor2 = std::make_shared<Triangle>(Vec3{-20, -10, -20}, Vec3{-20, -10,  20}, Vec3{ 20, -10,  20});
+    auto top1   = std::make_shared<Triangle>(Vec3{ 20,  10,  20}, Vec3{-20,  10, -20}, Vec3{ 20,  10, -20});
+    auto top2   = std::make_shared<Triangle>(Vec3{-20,  10, -20}, Vec3{ 20,  10,  20}, Vec3{-20,  10,  20});
+    auto front1 = std::make_shared<Triangle>(Vec3{ 20, -10,  20}, Vec3{-20,  10,  20}, Vec3{ 20,  10,  20});
+    auto front2 = std::make_shared<Triangle>(Vec3{-20, -10,  20}, Vec3{-20,  10,  20}, Vec3{ 20, -10,  20});
+    auto back1  = std::make_shared<Triangle>(Vec3{ 20, -10, -20}, Vec3{ 20,  10, -20}, Vec3{-20,  10, -20});
+    auto back2  = std::make_shared<Triangle>(Vec3{-20, -10, -20}, Vec3{ 20, -10, -20}, Vec3{-20,  10, -20});
+    auto right1 = std::make_shared<Triangle>(Vec3{ 20, -10,  20}, Vec3{ 20,  10,  20}, Vec3{ 20,  10, -20});
+    auto right2 = std::make_shared<Triangle>(Vec3{ 20, -10, -20}, Vec3{ 20, -10,  20}, Vec3{ 20,  10, -20});
+    auto left1  = std::make_shared<Triangle>(Vec3{-20, -10,  20}, Vec3{-20,  10, -20}, Vec3{-20,  10,  20});
+    auto left2  = std::make_shared<Triangle>(Vec3{-20, -10, -20}, Vec3{-20,  10, -20}, Vec3{-20, -10,  20});
+
     floor1->mat.kd = Colors::Blue;
     floor2->mat.kd = Colors::Blue;
     top1->mat.kd = Colors::Red;
@@ -154,22 +142,65 @@ int main()
     right2->mat = Materials::Mirror;
     left1->mat.kd = Colors::Cyan;
     left2->mat.kd = Colors::Cyan;
-    engine.addEntity(std::move(floor1));
-    engine.addEntity(std::move(floor2));
-    engine.addEntity(std::move(top1));
-    engine.addEntity(std::move(top2));
-    engine.addEntity(std::move(front1));
-    engine.addEntity(std::move(front2));
-    engine.addEntity(std::move(back1));
-    engine.addEntity(std::move(back2));
-    engine.addEntity(std::move(right1));
-    engine.addEntity(std::move(right2));
-    engine.addEntity(std::move(left1));
-    engine.addEntity(std::move(left2));
 
-    // Модель
-    // auto m1 = std::make_unique<Model>(Vec3{0, -10, 0}, 100, "./models/bun_zipper_res4/bun_zipper_res4.obj");
-    // engine.addEntity(std::move(m1));
+    engine.addEntity(floor1);
+    engine.addEntity(floor2);
+    engine.addEntity(top1);
+    engine.addEntity(top2);
+    engine.addEntity(front1);
+    engine.addEntity(front2);
+    engine.addEntity(back1);
+    engine.addEntity(back2);
+    engine.addEntity(right1);
+    engine.addEntity(right2);
+    engine.addEntity(left1);
+    engine.addEntity(left2);
+}
+
+void addLights(Engine& engine)
+{
+    auto l1 = std::make_shared<PointLight>(Vec3{3000,10000,3000}, Colors::White, 100'000'000);
+    auto l2 = std::make_shared<PointLight>(Vec3{-10,10,10}, Colors::Blue, 300);
+
+    engine.addLight(l1);
+    engine.addLight(l2);
+}
+
+void addPlayer(Engine& engine)
+{
+    p = std::make_shared<Sphere>(Vec3{0,0,0}, 3);
+
+    engine.addEntity(p);
+}
+
+void addGrass(Engine& engine)
+{
+    auto grass1 = std::make_shared<Triangle>(Vec3{ 1000, -10,  1000}, Vec3{ 1000, -10, -1000}, Vec3{-1000, -10, -1000});
+    auto grass2 = std::make_shared<Triangle>(Vec3{-1000, -10, -1000}, Vec3{-1000, -10,  1000}, Vec3{ 1000, -10,  1000});
+    grass1->mat = Materials::Grass;
+    grass2->mat = Materials::Grass;
+
+    engine.addEntity(grass1);
+    engine.addEntity(grass2);
+}
+
+int main()
+{
+    Engine engine(update, events);
+
+    addLights(engine);
+    addPlayer(engine);
+    // addGrass(engine);
+    addMiky(engine, Vec3{0, -5, 0});
+    addRoom(engine);
+
+    // auto bunny = std::make_shared<Model>(Vec3{2, -13.5, 0}, 100, "./models/bun_zipper_res4/bun_zipper_res4.obj");
+    // bunny->mat = Materials::Glass;
+    // engine.addEntity(bunny);
+    // auto rat = std::make_shared<Model>(Vec3{0, 0, 0}, 5, "models/rat_bl/Rat-bl.obj");
+    // engine.addEntity(rat);
+    // auto hh = std::make_shared<Model>(Vec3{0, 0, 0}, 3, "models/hedgehog-bl/Hadgehog-bl.obj");
+    // engine.addEntity(hh);
 
     engine.run();
 
